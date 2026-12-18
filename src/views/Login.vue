@@ -40,7 +40,7 @@ function login() {
     error.value = res.error
     return
   }
-  router.push('/')
+  router.push('/catalog')
 }
 </script>
 

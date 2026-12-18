@@ -26,11 +26,4 @@ const router = createRouter({
   routes
 })
 
-router.beforeEach((to) => {
-  const isAuth = localStorage.getItem('auth') === 'true'
-  if (!isAuth && to.path !== '/login' && to.path !== '/register') {
-    return '/login'
-  }
-})
-
 export default router
