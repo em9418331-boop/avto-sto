@@ -7,6 +7,7 @@
         <RouterLink to="/service" @click="menuOpen=false">Автосервис</RouterLink>
         <RouterLink to="/wash" @click="menuOpen=false">Автомойка</RouterLink>
         <RouterLink to="/about" @click="menuOpen=false">О компании</RouterLink>
+        <RouterLink v-if="isAdmin" to="/admin" @click="menuOpen=false">Панель администратора</RouterLink>
       </nav>
       <RouterLink to="/account" class="cabinet" @click="menuOpen=false">Личный кабинет</RouterLink>
       <button class="menu-toggle" @click="menuOpen = !menuOpen">☰</button>
@@ -38,6 +39,7 @@ import { useRoute } from 'vue-router'
 const menuOpen = ref(false)
 const route = useRoute()
 const isAuthPage = computed(() => route.path === '/login' || route.path === '/register')
+const isAdmin = computed(() => localStorage.getItem('role') === 'admin')
 </script>
 
 <style scoped>
@@ -49,19 +51,15 @@ const isAuthPage = computed(() => route.path === '/login' || route.path === '/re
 .main-nav a:hover, .main-nav a.router-link-active { color: var(--orange); }
 .cabinet { font-size: 13px; font-weight: 600; }
 .menu-toggle { display: none; background: none; border: none; color: #fff; font-size: 22px; cursor: pointer; }
-
 .footer { background: #000; color: #fff; padding: 40px 0 50px; margin-top: 60px; }
 .footer-inner { display: flex; justify-content: space-around; text-align: center; gap: 40px; }
 .footer h4 { font-size: 16px; margin-bottom: 12px; }
 .footer p { font-size: 13px; color: #ddd; line-height: 1.7; }
-
 @media (max-width: 900px) {
   .menu-toggle { display: inline-flex; }
   .main-nav { display: none; position: absolute; top: 46px; left: 0; right: 0; background: var(--black); flex-direction: column; padding: 16px 20px; z-index: 100; }
   .main-nav.open { display: flex; }
   .cabinet { display: none; }
 }
-@media (max-width: 700px) {
-  .footer-inner { flex-direction: column; gap: 24px; }
-}
+@media (max-width: 700px) { .footer-inner { flex-direction: column; gap: 24px; } }
 </style>

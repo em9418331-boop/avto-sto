@@ -8,6 +8,7 @@ import About from '../views/About.vue'
 import Account from '../views/Account.vue'
 import Login from '../views/Login.vue'
 import Register from '../views/Register.vue'
+import Admin from '../views/Admin.vue'
 
 const routes = [
   { path: '/', component: Home },
@@ -18,7 +19,8 @@ const routes = [
   { path: '/about', component: About },
   { path: '/account', component: Account },
   { path: '/login', component: Login },
-  { path: '/register', component: Register }
+  { path: '/register', component: Register },
+  { path: '/admin', component: Admin }
 ]
 
 const router = createRouter({

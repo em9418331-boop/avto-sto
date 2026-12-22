@@ -34,13 +34,13 @@ const error = ref('')
 const router = useRouter()
 const auth = useAuthStore()
 
-function register() {
+async function register() {
   error.value = ''
   if (!name.value || !email.value || !password.value) {
     error.value = 'Заполните все поля'
     return
   }
-  const res = auth.register(email.value, password.value)
+  const res = await auth.register(email.value, password.value)
   if (!res.ok) {
     error.value = res.error
     return
@@ -50,17 +50,7 @@ function register() {
 </script>
 
 <style scoped>
-.auth-page {
-  min-height: 100vh;
-  background: linear-gradient(rgba(0,0,0,.55), rgba(0,0,0,.55)),
-    url('/glavnay.png') center/cover no-repeat;
-  display: flex;
-  flex-direction: column;
-  align-items: center;
-  justify-content: center;
-  position: relative;
-  padding: 40px 20px;
-}
+.auth-page { min-height: 100vh; background: linear-gradient(rgba(0,0,0,.55), rgba(0,0,0,.55)), url('/glavnay.png') center/cover no-repeat; display: flex; flex-direction: column; align-items: center; justify-content: center; position: relative; padding: 40px 20px; }
 .auth-logo { position: absolute; top: 20px; left: 24px; color: var(--orange); font-weight: 700; font-size: 15px; }
 .auth-box { width: 100%; max-width: 340px; text-align: center; color: #fff; }
 .auth-box h1 { font-size: 22px; margin-bottom: 26px; }

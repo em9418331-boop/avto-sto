@@ -2,29 +2,39 @@ import { defineStore } from 'pinia'
 
 export const useAuthStore = defineStore('auth', {
   state: () => ({
-    isAuth: localStorage.getItem('auth') === 'true'
+    isAuth: localStorage.getItem('auth') === 'true',
+    role: localStorage.getItem('role') || ''
   }),
   actions: {
-    register(email, password) {
-      const users = JSON.parse(localStorage.getItem('users') || '[]')
-      if (users.find(u => u.email === email)) {
-        return { ok: false, error: 'Пользователь с такой почтой уже существует' }
-      }
-      users.push({ email, password })
-      localStorage.setItem('users', JSON.stringify(users))
+    async register(email, password) {
+      const res = await fetch('http://localhost:3000/api/register', {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify({ email, password })
+      })
+      const data = await res.json()
+      if (!res.ok) return { ok: false, error: data.error }
       return { ok: true }
     },
-    login(email, password) {
-      const users = JSON.parse(localStorage.getItem('users') || '[]')
-      const user = users.find(u => u.email === email && u.password === password)
-      if (!user) return { ok: false, error: 'Неверная почта или пароль' }
+    async login(email, password) {
+      const res = await fetch('http://localhost:3000/api/login', {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify({ email, password })
+      })
+      const data = await res.json()
+      if (!res.ok) return { ok: false, error: data.error }
       this.isAuth = true
+      this.role = data.role
       localStorage.setItem('auth', 'true')
+      localStorage.setItem('role', data.role)
       return { ok: true }
     },
     logout() {
       this.isAuth = false
+      this.role = ''
       localStorage.removeItem('auth')
+      localStorage.removeItem('role')
     }
   }
 })

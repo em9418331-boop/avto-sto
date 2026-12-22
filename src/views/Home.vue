@@ -87,7 +87,7 @@ const popular = [
 </script>
 
 <style scoped>
-.hero { min-height: 670px; display: flex; align-items: center; justify-content: center; background: linear-gradient(rgba(0,0,0,.55), rgba(0,0,0,.55)), url('/glavnay.png') center/cover no-repeat; color: #fff; text-align: center; padding: 40px 0; }
+.hero { min-height: 1020px; display: flex; align-items: center; justify-content: center; background: linear-gradient(rgba(0,0,0,.55), rgba(0,0,0,.55)), url('/glavnay.png') center/cover no-repeat; color: #fff; text-align: center; padding: 40px 0; }
 .hero-content h1 { font-size: 32px; margin-bottom: 10px; }
 .hero-content p { font-size: 14px; max-width: 520px; margin: 0 auto 22px; color: #eee; }
 .hero-btns { display: flex; gap: 14px; justify-content: center; flex-wrap: wrap; }
